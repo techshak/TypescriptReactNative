@@ -1,0 +1,153 @@
+import {LINKING_PREFIXES} from '../../web/config';
+import {
+    BUSINESS_ADDRESS_SCREEN,
+    BUSINESS_INFORMATION_SCREEN,
+    BUSINESS_ORGANIZATION_SCREEN,
+    UPLOAD_CAC_SCREEN,
+    CHANGE_PASSWORD_SCREEN,
+    CREATE_ACCOUNT_SCREEN,
+    EMAIL_CONFIRMATION_PENDING_SCREEN,
+    EMAIL_VERIFICATION_SCREEN,
+    ESTIMATE_LOAN_SCREEN,
+    FINANCIAL_BANK_INFORMATION_SCREEN,
+    JUMIA_BANK_ACCOUNT_INFO,
+    JUMIA_CONNECT_BANK,
+    JUMIA_OFFER_LETTER,
+    LOAN_ACTIVE_SCREEN,
+    NEW_LOAN_APPLICATION_SCREEN,
+    LOAN_APPLICATION_GUARANTOR_SCREEN,
+    LOAN_APPLICATION_SUMMARY_SCREEN,
+    LOAN_APPLICATION_UPDATE_STATEMENTS_SCREEN,
+    LOAN_HISTORY_SCREEN,
+    LOAN_OFFER_SCREEN,
+    MANDATE_FORM_SCREEN,
+    NOWNOW_INVITATION_SCREEN,
+    ONBOARDING_BUSINESS_INFORMATION_SCREEN,
+    ONBOARDING_PERSONAL_INFORMATION_SCREEN,
+    PAYMENT_SUMMARY_SCREEN,
+    PERSONAL_ADDRESS_SCREEN,
+    PERSONAL_CONTACTS_SCREEN,
+    PERSONAL_IDENTIFICATION_SCREEN,
+    PERSONAL_INFORMATION_SCREEN,
+    PROFILE_MENU_SCREEN,
+    PROFILE_SCREEN,
+    RECOVER_PASSWORD_SCREEN,
+    RESET_PASSWORD_SCREEN,
+    SIGN_IN_SCREEN,
+    SURVEY_SCREEN,
+    UPLOAD_BANK_STATEMENTS_SCREEN,
+    BUSINESS_SHAREHOLDERS_SCREEN,
+    HOME_SCREEN,
+    ADD_BANK_ACCOUNT_SCREEN,
+    RESEND_EMAIL_CONFIRMATION_SCREEN,
+} from '../constants/screenConstants';
+import {
+    BusinessAddressLink,
+    BusinessInformationLink,
+    BusinessOrganizationLink,
+    UploadCacLink,
+    ChangePasswordLink,
+    CreateAccountLink,
+    HomeLink,
+    EmailVerificationLink,
+    EstimateLoanLink,
+    FinancialBankAccountInformationLink,
+    LoanActiveLink,
+    LoanApplicationGuarantorLink,
+    LoanApplicationSummaryLink,
+    NewLoanApplicationScreenLink,
+    LoanApplicationUpdateStatementsLink,
+    LoanHistoryLink,
+    LoanOfferLink,
+    MandateFormLink,
+    NowNowInvitationLink,
+    PaymentSummaryLink,
+    PersonalAddressLink,
+    PersonalContactsLink,
+    PersonalIdentificationLink,
+    PersonalInformationLink,
+    ProfileLink,
+    ProfileMenuLink,
+    RecoverPasswordLink,
+    ResetPasswordLink,
+    SignInLink,
+    UploadBankStatementLink,
+    JumiaBankAccountInformationLink,
+    JumiaConnectBankAccountLink,
+    JumiaOfferLetterLink,
+    SurveyLink,
+    screens,
+    EmailConfirmationPendingLink,
+    ResendEmailConfirmationLink,
+    OnboardingPersonalLink,
+    OnboardingBusinessLink,
+    BusinessShareholdersLink,
+    AddBankAccountScreenLink,
+} from './linkingConstants';
+
+export const LinkingMain = {
+    prefixes: LINKING_PREFIXES,
+    config: {
+        screens: {
+            // AUTH
+            [SIGN_IN_SCREEN]: SignInLink,
+            [ESTIMATE_LOAN_SCREEN]: EstimateLoanLink,
+            [CREATE_ACCOUNT_SCREEN]: CreateAccountLink,
+            [RECOVER_PASSWORD_SCREEN]: RecoverPasswordLink,
+            [RESET_PASSWORD_SCREEN]: ResetPasswordLink,
+            [NOWNOW_INVITATION_SCREEN]: NowNowInvitationLink,
+            [EMAIL_VERIFICATION_SCREEN]: EmailVerificationLink,
+            // EMAIL VERIFICATION
+            [EMAIL_CONFIRMATION_PENDING_SCREEN]: EmailConfirmationPendingLink,
+            // RESEND EMAIL
+            [RESEND_EMAIL_CONFIRMATION_SCREEN]: ResendEmailConfirmationLink,
+            // ONBOARDING
+            [ONBOARDING_PERSONAL_INFORMATION_SCREEN]: OnboardingPersonalLink,
+            [ONBOARDING_BUSINESS_INFORMATION_SCREEN]: OnboardingBusinessLink,
+            // MAIN
+            [HOME_SCREEN]: HomeLink,
+            [LOAN_ACTIVE_SCREEN]: LoanActiveLink,
+            [LOAN_HISTORY_SCREEN]: LoanHistoryLink,
+            [PAYMENT_SUMMARY_SCREEN]: PaymentSummaryLink,
+            [NEW_LOAN_APPLICATION_SCREEN]: NewLoanApplicationScreenLink,
+            [LOAN_APPLICATION_GUARANTOR_SCREEN]: LoanApplicationGuarantorLink,
+            [LOAN_APPLICATION_SUMMARY_SCREEN]: LoanApplicationSummaryLink,
+            [MANDATE_FORM_SCREEN]: MandateFormLink,
+            [LOAN_OFFER_SCREEN]: LoanOfferLink,
+            [PROFILE_SCREEN]: ProfileLink,
+            [UPLOAD_CAC_SCREEN]: UploadCacLink,
+            [PROFILE_MENU_SCREEN]: ProfileMenuLink,
+            [PERSONAL_INFORMATION_SCREEN]: PersonalInformationLink,
+            [PERSONAL_IDENTIFICATION_SCREEN]: PersonalIdentificationLink,
+            [PERSONAL_ADDRESS_SCREEN]: PersonalAddressLink,
+            [PERSONAL_CONTACTS_SCREEN]: PersonalContactsLink,
+            [BUSINESS_INFORMATION_SCREEN]: BusinessInformationLink,
+            [BUSINESS_ADDRESS_SCREEN]: BusinessAddressLink,
+            [BUSINESS_ORGANIZATION_SCREEN]: BusinessOrganizationLink,
+            [BUSINESS_SHAREHOLDERS_SCREEN]: BusinessShareholdersLink,
+            [FINANCIAL_BANK_INFORMATION_SCREEN]: FinancialBankAccountInformationLink,
+            [ADD_BANK_ACCOUNT_SCREEN]: AddBankAccountScreenLink,
+            [CHANGE_PASSWORD_SCREEN]: ChangePasswordLink,
+            [LOAN_APPLICATION_UPDATE_STATEMENTS_SCREEN]: LoanApplicationUpdateStatementsLink,
+            [UPLOAD_BANK_STATEMENTS_SCREEN]: UploadBankStatementLink,
+            [JUMIA_BANK_ACCOUNT_INFO]: JumiaBankAccountInformationLink,
+            [JUMIA_CONNECT_BANK]: JumiaConnectBankAccountLink,
+            [JUMIA_OFFER_LETTER]: JumiaOfferLetterLink,
+            [SURVEY_SCREEN]: SurveyLink,
+        },
+    },
+};
+
+export const getNavigationViewFromLink = (link: string) => {
+    const screen = '';
+
+    if (!link) {
+        return screen;
+    }
+
+    if (Object.prototype.hasOwnProperty.call(screens, link)) {
+        return screens[link];
+    }
+
+    return screen;
+};
